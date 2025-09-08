@@ -1,0 +1,79 @@
+# This section tells packaging tools (like pip) what they need to build your package.
+# You generally don't need to change this.
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+# This is the main section for your project's metadata.
+[project]
+# The name of your package (what you'll use to import it)
+name = "complex_analysis_toolkit"
+# Start with a low version number. Increment it as you add features.
+version = "0.1.1"
+authors = [
+  # You can add your name and email here.
+  { name="Somphoach Saichaemchan", email="somphoachsai@gmail.com" },
+]
+description = "A Python package for complex systems analysis, network theory, and physics-based modeling."
+# This points to your README file. It's good practice to have one.
+readme = "README.md"
+# The minimum version of Python your code will work with. 3.8 is a safe choice.
+requires-python = ">=3.8"
+# Keywords that help others find your package if you publish it.
+keywords = ["complex systems", "network theory", "random matrix theory", "physics"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+# --- Core Dependencies ---
+# These are the packages your code NEEDS to run.
+# I've included the most common ones for your field.
+dependencies = [
+    "bliss-bind>=0.3",
+    "contourpy>=1.3",
+    "cycler>=0.12",
+    "fonttools>=4.59",
+    "kiwisolver>=1.4",
+    "matplotlib>=3.10",
+    "networkx>=3.5",
+    "numpy>=2.3",
+    "packaging>=25.0",
+    "pandas>=2.3",
+    "pillow>=11.3",
+    "pymnet>=1.0",
+    "pyparsing>=3.2",
+    "python-dateutil>=2.9",
+    "pytz>=2025.2",
+    "scipy>=1.16",
+    "seaborn>=0.13",
+    "six>=1.17",
+    "tzdata>=2025.2",
+    "tqdm>=4.64",
+    "progressbar>=2.5",
+    "pycountry>=22.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "build",
+    "jupyterlab",
+]
+
+# --- NEW SECTION ADDED HERE ---
+# This tells the build tool (setuptools) exactly what to include and exclude
+# when searching for your package code.
+[tool.setuptools.packages.find]
+exclude = [
+    "multinetvenv",  # Exclude the virtual environment
+    "multinetvenv.*",
+    "tests",         # It's also good practice to exclude tests...
+    "tests.*",
+    "notebooks",     # ...and notebooks from the final package file.
+    "notebooks.*"
+]

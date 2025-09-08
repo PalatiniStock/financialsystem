@@ -1,0 +1,1 @@
+from .mnencoding import multilink_vector_to_int
